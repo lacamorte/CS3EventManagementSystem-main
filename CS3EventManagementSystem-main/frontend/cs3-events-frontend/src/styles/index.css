@@ -1,0 +1,215 @@
+/* ─── Design Tokens ──────────────────────────────────────────── */
+:root {
+  --amber:   #FAA32B;
+  --teal:    #01BBD6;
+  --navy:    #237194;
+  --black:   #000000;
+  --white:   #FFFFFF;
+  --red:     #D32F2F;
+  --gray-50: #F9F9F9;
+  --gray-200:#E5E5E5;
+  --font-primary: 'Chakra Petch', 'Arial', sans-serif;
+  --font-secondary: 'Space Grotesk', 'Arial', sans-serif;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--font-primary);
+  background: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+/* ─── Typography helpers ─────────────────────────────────────── */
+.cp { font-family: var(--font-primary); }
+.sg { font-family: var(--font-secondary); }
+
+/* ─── Brutalist border utilities ─────────────────────────────── */
+.border-brutal       { border: 2px solid var(--black); }
+.border-brutal-3     { border: 3px solid var(--black); }
+.border-brutal-5     { border: 5px solid var(--black); }
+.shadow-amber        { box-shadow: 10px 10px 0 var(--amber); }
+.shadow-amber-sm     { box-shadow: 5px 5px 0 var(--amber); }
+.shadow-amber-nav    { box-shadow: 15px 15px 0 var(--amber); }
+.shadow-amber-nav    { box-shadow: 10px 10px 0 var(--amber); }
+.shadow-amber-sm     { box-shadow: 4px 4px 0 var(--amber); }
+.shadow-amber-md     { box-shadow: 6px 6px 0 var(--amber); }
+
+/* ─── Form inputs ─────────────────────────────────────────────── */
+.cs-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--black);
+  border-radius: 6px;
+  background: var(--white);
+  font-family: var(--font-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cs-input:focus {
+  border-color: var(--teal);
+  box-shadow: 2px 2px 0 var(--amber);
+}
+.cs-input::placeholder { color: #999; }
+
+textarea.cs-input { resize: vertical; min-height: 100px; }
+
+/* ─── Buttons ─────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px;
+  background: var(--amber);
+  border: 3px solid var(--black);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--amber);
+  font-family: var(--font-primary);
+  font-weight: 700; font-size: 16px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-primary:hover   { transform: translate(2px,2px); box-shadow: 0 0 0 var(--amber); }
+.btn-primary:active  { transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--amber); }
+.btn-primary:disabled{ opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-danger {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 2px;
+  background: var(--red);
+  color: var(--black);
+  border: 3px solid var(--black);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--amber);
+  font-family: var(--font-primary);
+  font-weight: 700; font-size: 16px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-danger:hover  { transform: translate(2px,2px); box-shadow: 0 0 0 var(--amber); }
+.btn-danger:active { transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--amber); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 5px;
+  box-shadow: 3px 3px 0 var(--amber);
+  font-family: var(--font-primary);
+  font-weight: 600; font-size: 14px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.btn-ghost:hover { background: var(--amber); transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--amber); }
+
+/* ─── Cards ───────────────────────────────────────────────────── */
+.event-card {
+  border: 3px solid var(--black);
+  border-radius: 10px;
+  box-shadow: 7px 7px 0 var(--amber);
+  background: var(--white);
+  transition: transform 0.13s, box-shadow 0.13s;
+  cursor: pointer;
+}
+.event-card:hover { transform: translate(3px,+3px); box-shadow: 0px 0px 0 var(--amber); }
+
+/* ─── Panels ──────────────────────────────────────────────────── */
+.panel {
+  border: 3px solid var(--black);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--amber);
+  background: var(--white);
+  padding: 20px;
+}
+.panel-amber {
+  border: 5px solid var(--black);
+  border-radius: 10px;
+  background: var(--amber);
+  padding: 32px;
+}
+
+/* ─── Section headers ─────────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-primary);
+  font-weight: 750;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--black);
+  margin-bottom: 16px;
+}
+
+/* ─── Status badges ───────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-family: var(--font-primary);
+  font-weight: 700; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  border: 2px solid var(--black);
+  border-radius: 4px;
+}
+.badge-upcoming  { background: var(--teal);  color: var(--white); }
+.badge-ongoing   { background: var(--amber); color: var(--black); }
+.badge-completed { background: #555;         color: var(--white); }
+.badge-auth      { background: var(--amber); color: var(--black); }
+
+/* ─── Loading ─────────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 40px; height: 40px;
+  border: 4px solid var(--gray-200);
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 40px auto;
+}
+
+/* ─── Calendar ────────────────────────────────────────────────── */
+.cal-cell {
+  border: 1px solid var(--black);
+  min-height: 100px;
+  padding: 8px;
+  vertical-align: top;
+  background: var(--white);
+}
+.cal-cell.today { border: 3px solid var(--amber); }
+.cal-cell.other-month { background: var(--gray-50); color: #bbb; }
+.cal-event-chip {
+  display: block;
+  padding: 2px 6px;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  border: 1px solid var(--black);
+  border-radius: 4px;
+  margin-bottom: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  cursor: pointer;
+}
+.cal-event-chip.upcoming  { background: var(--teal);  color: var(--white); }
+.cal-event-chip.ongoing   { background: var(--amber); color: var(--black); }
+.cal-event-chip.completed { background: #888;         color: var(--white); }
+
+/* ─── Deliverable rows ────────────────────────────────────────── */
+.deliverable-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+  border: 2px solid var(--black);
+  border-radius: 6px;
+  background: var(--white);
+  gap: 12px;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .split-2 { grid-template-columns: 1fr !important; }
+  .stat-3   { grid-template-columns: 1fr !important; }
+  .hide-mobile { display: none !important; }
+}

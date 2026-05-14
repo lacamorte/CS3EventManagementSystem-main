@@ -1,0 +1,4 @@
+eventManagement/
+cs3_event_system/db.sqlite3
+__pycache__/
+*.pyc
